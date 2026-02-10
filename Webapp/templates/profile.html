@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - Attack Detection System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4><i class="fas fa-user me-2"></i>User Profile</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5>Account Information</h5>
+                                <table class="table">
+                                    <tr>
+                                        <th>Username:</th>
+                                        <td>{{ user.username }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Email:</th>
+                                        <td>{{ user.email }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Member Since:</th>
+                                        <td>{{ user.created_at.strftime('%Y-%m-%d') }}</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <i class="fas fa-shield-alt fa-5x text-primary mb-3"></i>
+                                <h5>Attack Detection System</h5>
+                                <p class="text-muted">Advanced ML-powered network security</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card mt-4">
+                    <div class="card-body">
+                        <h5>System Information</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <ul class="list-group">
+                                    <li class="list-group-item">
+                                        <i class="fas fa-brain me-2 text-primary"></i>
+                                        Machine Learning Model: Loaded
+                                    </li>
+                                    <li class="list-group-item">
+                                        <i class="fas fa-bug me-2 text-danger"></i>
+                                        Attack Types: {{ attack_mapping|length }}
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <ul class="list-group">
+                                    <li class="list-group-item">
+                                        <i class="fas fa-chart-line me-2 text-success"></i>
+                                        Features: {{ feature_names|length }}
+                                    </li>
+                                    <li class="list-group-item">
+                                        <i class="fas fa-lightbulb me-2 text-warning"></i>
+                                        Explainable AI: SHAP
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

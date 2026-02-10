@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction Results - Attack Detection System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h4><i class="fas fa-chart-bar me-2"></i>Prediction Results</h4>
+                <small class="text-white">Predicted on: {{ result.timestamp }}</small>
+            </div>
+            <div class="card-body">
+                <!-- Prediction Result -->
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="card {% if result.attack_type == 'Normal' %}border-success{% else %}border-danger{% endif %}">
+                            <div class="card-body text-center">
+                                <h5>Predicted Attack Type</h5>
+                                <div class="display-4 fw-bold {% if result.attack_type == 'Normal' %}text-success{% else %}text-danger{% endif %}">
+                                    {{ result.attack_type }}
+                                </div>
+                                <p class="text-muted">Code: {{ result.prediction_code }}</p>
+                                <span class="badge {% if result.attack_type == 'Normal' %}bg-success{% else %}bg-danger{% endif %} fs-6">
+                                    {{ result.attack_type }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5>Confidence Scores</h5>
+                                {% for attack, prob in result.probabilities.items() %}
+                                <div class="mb-2">
+                                    <div class="d-flex justify-content-between">
+                                        <span>{{ attack }}</span>
+                                        <span>{{ "%.2f"|format(prob * 100) }}%</span>
+                                    </div>
+                                    <div class="probability-bar">
+                                        <div class="probability-fill" 
+                                             style="width: {{ prob * 100 }}%">
+                                            {{ "%.1f"|format(prob * 100) }}%
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- SHAP Explanation -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-brain me-2"></i>Model Explanation</h5>
+            </div>
+            <div class="card-body text-center">
+                {% if result.shap_plot %}
+                    <img src="{{ result.shap_plot }}" alt="Model Explanation" class="shap-plot">
+                    <p class="text-muted mt-2">
+                        SHAP values show how each feature contributed to the prediction.
+                        Blue bars push towards the prediction, red bars push against.
+                    </p>
+                {% else %}
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Model explanation is not available for this prediction.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+                
+                <div class="text-center mt-4">
+                    <a href="{{ url_for('predict') }}" class="btn btn-primary me-2">
+                        <i class="fas fa-redo me-1"></i>New Prediction
+                    </a>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+                        <i class="fas fa-home me-1"></i>Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

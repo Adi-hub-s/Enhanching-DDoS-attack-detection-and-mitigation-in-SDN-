@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Attack Detection System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h4><i class="fas fa-tachometer-alt me-2"></i>Dashboard</h4>
+            </div>
+            <div class="card-body">
+                <h5>Welcome, {{ username }}!</h5>
+                <p class="text-muted">Network Attack Detection System</p>
+                
+                <div class="dashboard-stats">
+                    <div class="stat-card total">
+                        <h3>9</h3>
+                        <p>Attack Types</p>
+                        <i class="fas fa-bug fa-2x"></i>
+                    </div>
+                    <div class="stat-card attack">
+                        <h3>8</h3>
+                        <p>Attack Categories</p>
+                        <i class="fas fa-shield-alt fa-2x"></i>
+                    </div>
+                    <div class="stat-card normal">
+                        <h3>1</h3>
+                        <p>Normal Traffic</p>
+                        <i class="fas fa-check-circle fa-2x"></i>
+                    </div>
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <i class="fas fa-search fa-3x text-primary mb-3"></i>
+                                <h5>Single Prediction</h5>
+                                <p>Predict attack type for single network traffic sample</p>
+                                <a href="{{ url_for('predict') }}" class="btn btn-primary">Go to Predict</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <i class="fas fa-file-csv fa-3x text-success mb-3"></i>
+                                <h5>Batch Prediction</h5>
+                                <p>Upload CSV file for multiple predictions</p>
+                                <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#batchModal">
+                                    Upload CSV
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Batch Prediction Modal -->
+<div class="modal fade" id="batchModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Batch Prediction</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="batchForm" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="file" class="form-label">Upload CSV File</label>
+                        <input type="file" class="form-control" id="file" name="file" accept=".csv" required>
+                        <div class="form-text">
+                            CSV file should contain the same features as the training data.
+                        </div>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">Process File</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>Supported Attack Types</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for attack, code in attack_mapping.items() %}
+                    <div class="col-md-4 mb-2">
+                        <span class="badge {% if attack == 'Normal' %}bg-success{% else %}bg-danger{% endif %} me-2">
+                            {{ code }}
+                        </span>
+                        {{ attack }}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
